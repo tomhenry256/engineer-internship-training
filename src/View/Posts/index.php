@@ -19,15 +19,24 @@
 
 <body>
     <div class="header">
-        <span>N（ベータバージョン）</span>
+        <span>インターンSNS</span>
     </div>
-
+        <div class=user-info>
+            <?php if ($this->get('username')) : ?>
+                <p class=username> <?= $this->get('username') ?> </p?>
+                <form method="POST" action="/Login/sign_out" class="post-form">
+                    <div class="post-form-submit">
+                        <button type="submit" class="post-form-submit-button">ログアウト</button>
+                    </div>
+                </form>
+            <?php endif ; ?>
+        </div>
     <br>
 
     <div class="content">
         <div>
             <!-- 投稿フォーム -->
-            <form method="POST" action="/Posts/create" class="post-form">
+            <!-- <form method="POST" action="/Posts/create" class="post-form"> -->
                 <div class="post-form-name">
                     <h4>名前</h4>
                     <input type="text" id="name" name="name" class="post-form-name-input" placeholder="あなたの名前を入力してください。" maxlength="30" required>
@@ -38,9 +47,10 @@
                 </div>
 
                 <div class="post-form-submit">
-                    <button type="submit" class="post-form-submit-button">投稿</button>
+                    <!-- <button type="submit" class="post-form-submit-button">投稿</button> -->
+                    <button type="button" class="post-action-btn create-btn" onclick="createPost(this)">投稿</button>
                 </div>
-            </form>
+            <!-- </form> -->
             <hr>
             <!-- 投稿一覧 -->
             <div class="posts">
@@ -52,11 +62,21 @@
                                 <img src="/imgs/egg_purple.png" class="post-image" alt="egg_icon">
                             </div>
                             <div class="post-info" data-id="<?=$post['id']?>">
-                                <input type="text" class="post-name post-not-edit-input" value="{名前}" readonly><br>
-                                <textarea class="post-text post-not-edit-textarea" readonly>Hello, world</textarea>
+                                <input type="text" class="post-name post-not-edit-input" value="<?= $post['name'] ?>" readonly><br>
+                                <!-- にゃーんの方法3 -->
+                                <!-- <textarea class="post-text post-not-edit-textarea" readonly><?= $post['message'] ?></textarea> -->
+                                <textarea class="post-text post-not-edit-textarea" readonly><?= $post['message'] . 'にゃーん' ?></textarea>
+                                <!-- にゃーんの方法3 -->
+                                <!-- 情報の鮮度の方法2 -->
+                                <!-- type=textにvalueは""が囲わないと半角スペース以降が切られる -->
+                                <input type="text" class="post-created-at post-not-edit-input" value="<?= $post['created_at'] ?>" readonly><br>
+                                <!-- 情報の鮮度の方法2 -->
                                 <div class="post-action">
                                     <button type="button" class="post-action-btn edit-btn" onclick="editPost(this)">✒️編集</button>
                                     <button type="button" class="post-action-btn delete-btn" onclick="deletePost(this)">🗑削除</button>
+                                    <button type="button" class="post-action-btn favorite-btn" onclick="favoritePost(this)">
+                                        ❤️ <span class="favorite-count"><?= $post['favorite'] ?? 0 ?></span>
+                                    </button>
                                 </div>
                             </div>
                         </div>

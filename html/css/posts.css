@@ -57,3 +57,33 @@
     outline: none;
     background: transparent;
 }
+
+.post-created-at {
+    font-style: italic;
+    font-size: small;
+}
+
+.user-info {
+    text-align: right;
+}
+
+/* いいねボタンのスタイル */
+.favorite-btn {
+    background-color: #ff6b6b;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-left: 5px;
+}
+
+.favorite-btn:hover {
+    background-color: #ff5252;
+    transform: scale(1.05);
+}
+
+.favorite-count {
+    font-weight: bold;
+}

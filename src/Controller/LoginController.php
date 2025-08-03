@@ -31,7 +31,11 @@ class LoginController extends AppController
      */
     public function sign_in(): void
     {
-        // 未実装 応用課題:ログイン機能
+
+        $name = $this->request->getData('name');
+        $_SESSION['name'] = $name;
+
+        header('Location: /');
     }
 
     /**
@@ -41,6 +45,8 @@ class LoginController extends AppController
      */
     public function sign_out(): void
     {
-        // 実装検討中
+        session_destroy();
+
+        header('Location: /Login/index');
     }
 }

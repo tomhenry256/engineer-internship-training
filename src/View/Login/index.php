@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <!-- ドキュメントは→ https://getbootstrap.jp/docs/5.0/getting-started/introduction/ -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-wEmeIV1mKuiNpC+IOBjI7aAzPcEZeedi5yW5f2yOq55WWLwNGmvvx4Um1vskeMj0" crossorigin="anonymous">
-    <title>HOME / N</title>
+    <link rel="stylesheet" href="/css/users.css">
+    <title>ログインページ</title>
 </head>
 <body>
     <nav class="navbar navbar-dark bg-dark">

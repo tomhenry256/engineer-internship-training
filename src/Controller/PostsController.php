@@ -20,12 +20,18 @@ class PostsController extends AppController
      */
     public function index(): void
     {
-        $pageName = 'HOME / N（ベータバージョン）';
+
+        if(!$this->isLogined()) {
+            header('Location: /Login/index');
+        }
+
+        $pageName = 'インターンSNS(ブラウザの名前変わるよ)';
         $this->assign('pageName', $pageName);
 
         $post = new Post();
         $posts = $post->fetch();
         $this->assign('posts', $posts);
+        $this->assign('username', $_SESSION['name']);
 
         $this->show('Posts/index.php');
 
@@ -33,7 +39,7 @@ class PostsController extends AppController
     }
 
     /**
-     * 投稿を作成しDBに保存
+     * 投稿を作成しDBに保存(ajax)
      *
      * @return void
      */
@@ -44,8 +50,7 @@ class PostsController extends AppController
 
         $post = new Post();
         $post->save($name, $message);
-
-        header('Location: /');
+        echo '投稿に成功しました。';
     }
 
     /**
@@ -55,10 +60,6 @@ class PostsController extends AppController
      */
     public function edit(): void
     {
-        // TODO: 必須課題3:投稿更新機能実装時に消す
-        echo 'この機能は未完成です';
-        return;
-
         $name = $this->request->getData('name');
         $message = $this->request->getData('message');
         $id = (int)$this->request->getData('id');
@@ -75,10 +76,6 @@ class PostsController extends AppController
      */
     public function delete(): void
     {
-        // TODO: 応用課題:投稿削除機能実装時に消す
-        echo 'この機能は未完成です';
-        return;
-
         $id = (int)$this->request->getData('id');
 
         $post = new Post();
@@ -93,6 +90,18 @@ class PostsController extends AppController
      */
     public function favorite(): void
     {
-        // 未実装 応用課題:いいね機能
+        $id = (int)$this->request->getData('id');
+
+        $post = new Post();
+        $current_favorite = $post->getFavoriteCount($id);
+        $new_favorite = $current_favorite + 1;
+        $post->updateFavorite($id, $new_favorite);
+        
+        echo json_encode(['favorite' => $new_favorite]);
+    }
+
+    private function isLogined(): bool
+    {
+        return isset($_SESSION['name']);
     }
 }
